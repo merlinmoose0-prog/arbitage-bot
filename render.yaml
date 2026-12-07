@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: arbitagebot-worker
+    runtime: python
+    plan: starter
+    buildCommand: pip install -r requirements.txt
+    startCommand: python app.py
+    healthCheckPath: /api/health
+    disk:
+      name: spreaddesk-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
+      - key: PAPER_MODE
+        value: "true"
+      - key: DATABASE_PATH
+        value: /var/data/spreaddesk.sqlite3
+      - key: CONTACTS_PATH
+        value: /var/data/contacts.jsonl
+      - key: CLIENT_ACCESS_PASSWORD
+        sync: false
+      - key: TELEGRAM_TOKEN
+        sync: false
+      - key: TELEGRAM_CHAT_ID
+        sync: false
